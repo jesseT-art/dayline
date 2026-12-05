@@ -1526,6 +1526,7 @@ function showModal(id: string): void {
   modal.hidden = false
   void modal.offsetWidth
   modal.classList.add('is-open')
+  if (id === 'overviewModal') document.body.classList.add('overview-in-front')
   document.body.classList.add('modal-open')
   if (wasHidden && !modalHistory.includes(id)) {
     modalHistory.push(id)
@@ -1538,6 +1539,7 @@ function hideModal(id: string, fromPopstate = false): void {
   if (!modal) return
   const wasOpen = !modal.hidden
   modal.classList.remove('is-open')
+  if (id === 'overviewModal') document.body.classList.remove('overview-in-front')
   const index = modalHistory.lastIndexOf(id)
   if (index >= 0) modalHistory.splice(index, 1)
   if (
@@ -1549,10 +1551,12 @@ function hideModal(id: string, fromPopstate = false): void {
     suppressedPopstates += 1
     history.back()
   }
+  const closeDelay = id === 'quickAddModal' || id === 'overviewModal' ? 230 : 180
   window.setTimeout(() => {
+    if (modal.classList.contains('is-open')) return
     modal.hidden = true
     if (!document.querySelector('.modal-layer:not([hidden])')) document.body.classList.remove('modal-open')
-  }, 180)
+  }, closeDelay)
 }
 
 function handleModalBack(): void {

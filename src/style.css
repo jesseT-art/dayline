@@ -3618,3 +3618,40 @@ body {
     gap: 3px;
   }
 }
+
+/* Fold the composer toward the bottom add button as the sheet closes. */
+@media (prefers-reduced-motion: no-preference) {
+  #quickAddModal .quick-add-sheet {
+    transform-origin: center bottom;
+    transform: translateY(-10px) scale(.94, .13);
+    clip-path: polygon(31% 0, 69% 0, 75% 42%, 89% 83%, 100% 100%, 0 100%, 11% 83%, 25% 42%);
+    transition: transform 215ms cubic-bezier(.24,.78,.25,1),
+      clip-path 215ms cubic-bezier(.24,.78,.25,1), opacity 185ms ease;
+  }
+  #quickAddModal.is-open .quick-add-sheet {
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 42%, 100% 83%, 100% 100%, 0 100%, 0 83%, 0 42%);
+  }
+
+  .app-frame {
+    transform-origin: center 32vh;
+    transition: transform 220ms cubic-bezier(.22,.75,.26,1), opacity 200ms ease;
+  }
+  body.overview-in-front .app-frame {
+    transform: translateX(-2vw) scale(.966);
+    opacity: .82;
+  }
+  #overviewModal .overview-sheet {
+    transform-origin: center bottom;
+    transform: translate3d(18px, 24px, 0) scale(.965);
+    transition: transform 220ms cubic-bezier(.22,.75,.26,1), opacity 185ms ease;
+  }
+  #overviewModal.is-open .overview-sheet { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quickAddModal .quick-add-sheet, #overviewModal .overview-sheet {
+    transform: none;
+    transition: none;
+  }
+}
