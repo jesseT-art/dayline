@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="onyx" x1="88" y1="5" x2="418" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302f2d"/>
+      <stop offset=".45" stop-color="#151515"/>
+      <stop offset=".75" stop-color="#080809"/>
+      <stop offset="1" stop-color="#201e1b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".13" cy="0" r=".76">
+      <stop stop-color="#fff0cc" stop-opacity=".17"/>
+      <stop offset=".52" stop-color="#d7ae65" stop-opacity=".032"/>
+      <stop offset="1" stop-color="#d7ae65" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="112" y1="122" x2="402" y2="393" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9b964"/>
+      <stop offset=".24" stop-color="#fff1bf"/>
+      <stop offset=".43" stop-color="#f4cf84"/>
+      <stop offset=".60" stop-color="#d49a43"/>
+      <stop offset=".83" stop-color="#ffe6a5"/>
+      <stop offset="1" stop-color="#d9a157"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#onyx)"/>
+  <rect width="512" height="512" rx="116" fill="url(#halo)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round"
+     transform="translate(256 256) scale(1.13) translate(-256 -256)">
+    <path d="M143 149h209M143 249h127M143 349h49M275 347l38 38 70-95" stroke="#000" stroke-opacity=".38" stroke-width="51" transform="translate(0 5)"/>
+    <path d="M143 149h209M143 249h127M143 349h49M275 347l38 38 70-95" stroke="#875c27" stroke-width="47" transform="translate(0 3)"/>
+    <path d="M143 149h209M143 249h127M143 349h49M275 347l38 38 70-95" stroke="#fff3c5" stroke-width="47" transform="translate(0 -1.5)"/>
+    <path d="M143 149h209M143 249h127M143 349h49M275 347l38 38 70-95" stroke="url(#gold)" stroke-width="47"/>
+  </g>
+</svg>

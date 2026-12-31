@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090a" />
+    <meta name="apple-mobile-web-app-title" content="Dayline" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Dayline · 黑金图标</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon-gold.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-gold-v1.png" />
+    <link rel="manifest" href="./manifest-gold.webmanifest" />
+    <script>
+      // Some launchers reopen the bookmarked page instead of the manifest start URL.
+      if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+        location.replace('./')
+      }
+    </script>
+    <style>
+      * { box-sizing: border-box }
+      html { color-scheme: dark; background: #09090a }
+      body {
+        margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+        background: radial-gradient(ellipse 320px 260px at 50% 17%, #47341a80, transparent);
+        font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        color: #d9d3c9;
+      }
+      main {
+        width: min(100%, 430px); text-align: center;
+        padding: calc(32px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
+      }
+      img {
+        display: block; margin: auto; border-radius: 23%;
+        box-shadow: 0 0 0 1px #ffe1a43d, 0 14px 34px #0007;
+      }
+      h1 { margin: 19px 0 0; font-size: 25px; letter-spacing: -.02em; color: #fff7e6 }
+      h1 span { color: #efcb86 }
+      p { margin: 5px 0 0; color: #bfb7aa; font-size: 14px }
+      ol { padding: 0; list-style: none; margin: 27px 0 22px; text-align: left; counter-reset: step }
+      li { display: flex; align-items: baseline; gap: 12px; margin-top: 16px }
+      li::before {
+        counter-increment: step; content: counter(step); width: 25px; flex: none; text-align: center;
+        font: 600 13px/25px -apple-system, sans-serif; color: #f5d79e; background: #302719; border-radius: 50%;
+      }
+      strong { color: #fff8e8; font-weight: 600; white-space: nowrap }
+      aside {
+        text-align: left; padding: 12px 15px; border: 1px solid #eed09633; border-radius: 15px;
+        font-size: 13px; color: #e0cfaf; background: #211e19;
+      }
+      a { display: inline-block; padding: 14px; color: #f1cd89; text-underline-offset: 4px }
+      .open {
+        display: block; margin-top: 24px; padding: 12px; border-radius: 16px; text-decoration: none;
+        background: linear-gradient(112deg, #d8a959, #ffe7ac 35%, #eac17b 71%, #f7d99d);
+        color: #251b0b; font-weight: 650;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="./pwa-512x512-gold-v1.png" width="112" height="112" alt="Dayline 黑金图标" />
+      <h1>Dayline <span>黑金图标</span></h1>
+      <p>用 Safari 添加到 iPhone 主屏幕</p>
+      <ol>
+        <li><div>已有清单时，先在原 Dayline 的设置里点<strong>「导出备份」</strong>，保存到“文件”。</div></li>
+        <li><div>在本页点<strong>「分享」</strong>，选择<strong>「添加到主屏幕」</strong>。确认预览是黑金图标后点<strong>「添加」</strong>。</div></li>
+        <li><div>从新图标打开 Dayline。若清单为空，在设置里点<strong>「导入恢复」</strong>，再按需开启黑金主题。</div></li>
+      </ol>
+      <aside>请保留原图标。新旧入口可能各自保存数据，请先核对清单和总结。导入会覆盖当前入口的数据。</aside>
+      <a href="./" class="open">打开 Dayline</a>
+      <a href="./pwa-512x512-gold-v1.png" download="Dayline-黑金.png">保存图标图片</a>
+    </main>
+  </body>
+</html>
