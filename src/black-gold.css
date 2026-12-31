@@ -11,13 +11,27 @@
   border: 1px solid #846b41;
   border-radius: 17px;
   background:
-    url('./gold-wave.svg') 64% center / 64% 100% no-repeat,
+    url('./gold-wave.svg') 72% center / 55% 94% no-repeat,
     radial-gradient(ellipse at 60% 145%, #5b4220, transparent 65%),
     linear-gradient(123deg, #292620, #0c0c0d 55%, #191816);
   box-shadow: inset 0 1px 0 #ffedbf29, 0 3px 10px #0001;
   color: #ffdfa0;
   text-align: left;
   cursor: pointer;
+}
+
+.gold-preview::before {
+  content: "";
+  width: 42px;
+  height: 42px;
+  margin-right: 12px;
+  border-radius: 11px;
+  background: url('/pwa-192x192-gold-v1.png') center / cover;
+  box-shadow: inset 0 0 0 1px #ffe3a842, 0 3px 7px #0004;
+}
+
+.gold-preview span {
+  margin-right: auto;
 }
 
 .gold-preview small {
@@ -117,10 +131,36 @@
     var(--bg);
 }
 
-[data-accent="black-gold"] .brand-mark linearGradient stop:first-child { stop-color: #fff1bc; }
-[data-accent="black-gold"] .brand-mark linearGradient stop:nth-child(2) { stop-color: #e8bc68; }
-[data-accent="black-gold"] .brand-mark linearGradient stop:last-child { stop-color: #b78039; }
-[data-accent="black-gold"] .brand-mark path { stroke: var(--on-gold); }
+[data-accent="black-gold"] .brand-mark {
+  background: url('/pwa-192x192-gold-v1.png') center / cover;
+  box-shadow: inset 0 0 0 1px #ffe4ad38;
+}
+
+[data-accent="black-gold"] .brand-mark svg,
+.gold-install-link {
+  display: none;
+}
+
+[data-accent="black-gold"] .gold-install-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  margin-bottom: 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: #e4b5580c;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gold-install-link svg {
+  width: 16px;
+  height: 16px;
+}
 
 [data-accent="black-gold"] :is(.brand, .topbar .icon-button, .progress-ring strong, .mini-eyebrow, .completion-notice-icon) {
   color: var(--accent);

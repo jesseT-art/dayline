@@ -68,6 +68,17 @@ document.documentElement.dataset.platform = /Android/i.test(navigator.userAgent)
 const data: AppData = loadData()
 if (reconcileWeeklyTasks(data)) saveData(data)
 
+// Keep the original Vite-generated URLs for switching back. Both manifests
+// identify the same installation and launch the same local-first app.
+const themeLinks = [
+  ['icon', './favicon-gold.svg'],
+  ['apple-touch-icon', './apple-touch-icon-gold-v1.png'],
+  ['manifest', './manifest-gold.webmanifest']
+].map(([rel, gold]) => {
+  const link = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`)
+  return { link, original: link?.getAttribute('href'), gold }
+})
+
 let viewDate = todayKey()
 let calendarMonth = monthStart(viewDate)
 let summaryDate = todayKey()
@@ -787,6 +798,7 @@ function emptyOverview(text: string): string {
 function renderSettings(): void {
   const body = document.querySelector<HTMLElement>('#settingsBody')
   if (!body) return
+  const isIOS = document.documentElement.dataset.platform === 'ios'
   const themeOptions: { value: ThemeMode; label: string }[] = [
     { value: 'system', label: '跟随系统' },
     { value: 'light', label: '浅色' },
@@ -859,6 +871,14 @@ function renderSettings(): void {
     <section class="settings-section">
       <h3>安装到桌面</h3>
       <p class="settings-copy">安装后可从主屏幕直接打开，离线也能记录。iPhone 请在 Safari 中点“分享”再选择“添加到主屏幕”。</p>
+      ${isIOS
+        ? `<a class="gold-install-link" href="./black-gold.html" target="_blank" rel="noopener">
+             <span>在 iPhone 上添加黑金图标</span>${icons.next}
+           </a>`
+        : `<a class="gold-install-link" href="./pwa-512x512-gold-v1.png" download="Dayline-黑金.png">
+             <span>保存黑金图标</span>${icons.download}
+           </a>`
+      }
       <button class="wide-button" type="button" data-action="install-app" ${deferredInstallPrompt ? '' : 'hidden'}>
         安装 Dayline
       </button>
@@ -1523,6 +1543,10 @@ function applyTheme(): void {
   const root = document.documentElement
   root.dataset.theme = dark ? 'dark' : 'light'
   root.dataset.accent = blackGold ? 'black-gold' : accent
+  for (const { link, original, gold } of themeLinks) {
+    const href = blackGold ? gold : original
+    if (link && href && link.getAttribute('href') !== href) link.setAttribute('href', href)
+  }
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
     'content',
     getComputedStyle(root).getPropertyValue('--bg').trim()
