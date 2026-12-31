@@ -16,7 +16,8 @@ export function createDefaultData(): AppData {
     summaries: [],
     preferences: {
       theme: 'system',
-      accent: 'indigo'
+      accent: 'indigo',
+      blackGold: false
     }
   }
 }
@@ -101,7 +102,8 @@ function normalizeData(parsed: Partial<AppData>): AppData {
     preferences: {
       theme: preferences && themes.includes(preferences.theme) ? preferences.theme : defaults.preferences.theme,
       accent:
-        preferences && accents.includes(preferences.accent) ? preferences.accent : defaults.preferences.accent
+        preferences && accents.includes(preferences.accent) ? preferences.accent : defaults.preferences.accent,
+      blackGold: preferences?.blackGold === true
     }
   }
 }

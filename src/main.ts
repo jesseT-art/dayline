@@ -1,6 +1,7 @@
 import './style.css'
 import './completion.css'
 import './backup.css'
+import './black-gold.css'
 import {
   WEEKDAY_SHORT,
   WEEKDAY_START_MONDAY,
@@ -168,22 +169,6 @@ app.innerHTML = `
     </section>
   </div>
 
-  <div class="modal-layer" id="backupConfirmModal" hidden>
-    <button class="modal-scrim" type="button" data-action="cancel-import" aria-label="取消导入"></button>
-    <section class="modal-sheet backup-confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="backupConfirmTitle">
-      <div class="sheet-head">
-        <div>
-          <div class="eyebrow">RESTORE BACKUP</div>
-          <h2 id="backupConfirmTitle">恢复备份？</h2>
-        </div>
-        <button class="icon-button" type="button" data-action="cancel-import" aria-label="取消">
-          ${icons.close}
-        </button>
-      </div>
-      <div id="backupConfirmBody"></div>
-    </section>
-  </div>
-
   <div class="modal-layer" id="calendarModal" hidden>
     <button class="modal-scrim" type="button" data-action="close-modal" data-modal="calendarModal" aria-label="关闭日历"></button>
     <section class="modal-sheet calendar-sheet" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
@@ -229,6 +214,22 @@ app.innerHTML = `
         </button>
       </div>
       <div id="settingsBody"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="backupConfirmModal" hidden>
+    <button class="modal-scrim" type="button" data-action="cancel-import" aria-label="取消导入"></button>
+    <section class="modal-sheet backup-confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="backupConfirmTitle">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow">RESTORE BACKUP</div>
+          <h2 id="backupConfirmTitle">恢复备份？</h2>
+        </div>
+        <button class="icon-button" type="button" data-action="cancel-import" aria-label="取消">
+          ${icons.close}
+        </button>
+      </div>
+      <div id="backupConfirmBody"></div>
     </section>
   </div>
 
@@ -803,6 +804,11 @@ function renderSettings(): void {
   body.innerHTML = `
     <section class="settings-section">
       <h3>外观</h3>
+      <button type="button" role="switch" class="gold-preview" data-action="toggle-black-gold"
+        aria-label="黑金特别主题" aria-checked="${data.preferences.blackGold}">
+        <span><small>特别主题</small><strong>黑金</strong></span>
+        <i aria-hidden="true"></i>
+      </button>
       <div class="segmented-control" role="group" aria-label="主题模式">
         ${themeOptions
           .map(
@@ -965,7 +971,6 @@ function applyImportedBackup(): void {
     return
   }
 
-  pendingImportedData = null
   viewDate = todayKey()
   calendarMonth = monthStart(viewDate)
   summaryDate = viewDate
@@ -1102,7 +1107,6 @@ function handleClick(event: MouseEvent): void {
       applyImportedBackup()
       break
     case 'cancel-import':
-      pendingImportedData = null
       hideModal('backupConfirmModal')
       break
     case 'toggle-priority':
@@ -1146,6 +1150,12 @@ function handleClick(event: MouseEvent): void {
       if (modal) hideModal(modal)
       break
     }
+    case 'toggle-black-gold':
+      data.preferences.blackGold = !data.preferences.blackGold
+      actionElement.setAttribute('aria-checked', String(data.preferences.blackGold))
+      persist()
+      applyTheme()
+      break
     case 'set-theme': {
       const theme = actionElement.dataset.theme as ThemeMode | undefined
       if (theme) {
@@ -1216,8 +1226,8 @@ function handleSubmit(event: SubmitEvent): void {
 
 function handleKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') {
-    const openModal = document.querySelector<HTMLElement>('.modal-layer:not([hidden])')
-    if (openModal?.id) hideModal(openModal.id)
+    const top = modalHistory.at(-1)
+    if (top) hideModal(top)
   }
 }
 
@@ -1505,30 +1515,29 @@ function persist(): void {
 }
 
 function applyTheme(): void {
-  const theme =
-    data.preferences.theme === 'system'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : data.preferences.theme
-  document.documentElement.dataset.theme = theme
-  document.documentElement.dataset.accent = data.preferences.accent
+  const { theme, accent, blackGold } = data.preferences
+  const dark =
+    blackGold ||
+    theme === 'dark' ||
+    (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  const root = document.documentElement
+  root.dataset.theme = dark ? 'dark' : 'light'
+  root.dataset.accent = blackGold ? 'black-gold' : accent
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
     'content',
-    theme === 'dark' ? '#0e1319' : '#eef2f6'
+    getComputedStyle(root).getPropertyValue('--bg').trim()
   )
 }
 
 function showModal(id: string): void {
   const modal = document.getElementById(id)
   if (!modal) return
-  const wasHidden = modal.hidden
   modal.hidden = false
   void modal.offsetWidth
   modal.classList.add('is-open')
   if (id === 'overviewModal') document.body.classList.add('overview-in-front')
   document.body.classList.add('modal-open')
-  if (wasHidden && !modalHistory.includes(id)) {
+  if (!modalHistory.includes(id)) {
     modalHistory.push(id)
     history.pushState({ ...history.state, daylineModal: id }, '', location.href)
   }
@@ -1540,6 +1549,7 @@ function hideModal(id: string, fromPopstate = false): void {
   const wasOpen = !modal.hidden
   modal.classList.remove('is-open')
   if (id === 'overviewModal') document.body.classList.remove('overview-in-front')
+  if (id === 'backupConfirmModal') pendingImportedData = null
   const index = modalHistory.lastIndexOf(id)
   if (index >= 0) modalHistory.splice(index, 1)
   if (
@@ -1564,8 +1574,8 @@ function handleModalBack(): void {
     suppressedPopstates -= 1
     return
   }
-  const openModal = [...document.querySelectorAll<HTMLElement>('.modal-layer:not([hidden])')].at(-1)
-  if (openModal?.id) hideModal(openModal.id, true)
+  const top = modalHistory.at(-1)
+  if (top) hideModal(top, true)
 }
 
 function showCompletionNotice(title: string, undo: () => void): void {

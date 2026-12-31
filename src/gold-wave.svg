@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 84" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" x2="320">
+      <stop stop-color="#af7d38" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#bf873b"/>
+      <stop offset=".41" stop-color="#fff0b6"/>
+      <stop offset=".59" stop-color="#ad742b"/>
+      <stop offset=".74" stop-color="#ffda83"/>
+      <stop offset="1" stop-color="#ad742b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glint">
+      <stop stop-color="#fff9da"/>
+      <stop offset=".15" stop-color="#ffdf91" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#f5bf54" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#wire)" stroke-width=".65">
+    <path d="M0 50C94 114 127 -30 211 31S280 55 320 42"/>
+    <path d="M0 48C94 112 126 -22 211 33S280 51 320 40" opacity=".85"/>
+    <path d="M0 46C94 110 125 -14 211 35S280 47 320 38" opacity=".72"/>
+    <path d="M0 44C94 108 124 -6 211 37S280 43 320 36" opacity=".58"/>
+    <path d="M0 42C94 106 123 2 211 39S280 39 320 34" opacity=".47"/>
+    <path d="M0 40C94 104 122 10 211 41S280 35 320 32" opacity=".37"/>
+    <path d="M0 38C94 102 121 18 211 43S280 31 320 30" opacity=".32"/>
+    <path d="M0 36C94 100 120 26 211 45S280 27 320 28" opacity=".24"/>
+    <path d="M0 34C94 98 119 34 211 47S280 23 320 26" opacity=".2"/>
+    <path d="M0 32C94 96 118 42 211 49S280 19 320 24" opacity=".18"/>
+    <path d="M0 30C94 94 117 50 211 51S280 15 320 22" opacity=".18"/>
+    <path d="M0 28C94 92 116 58 211 53S280 11 320 20" opacity=".22"/>
+    <path d="M0 26C94 90 115 66 211 55S280 7 320 18" opacity=".34"/>
+    <path d="M0 24C94 88 114 74 211 57S280 3 320 16" opacity=".57"/>
+    <path d="M0 22C94 86 113 82 211 59S280 -1 320 14" opacity=".83"/>
+  </g>
+  <circle cx="128" cy="27" r="9" fill="url(#glint)"/>
+  <circle cx="235" cy="53" r="5" fill="url(#glint)"/>
+</svg>

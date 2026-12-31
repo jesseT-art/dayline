@@ -30,6 +30,7 @@ export interface WeeklySeries {
 export interface Preferences {
   theme: ThemeMode
   accent: AccentName
+  blackGold: boolean
 }
 
 export interface DailySummary {
